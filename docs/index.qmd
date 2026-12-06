@@ -1,0 +1,366 @@
+---
+title: "HWISE pre- and post-WASH data from Bangladesh"
+author: "Rebecca Laes-Kushner"
+output: pdf_document
+editor: visual
+source: Helvetas; charity:water
+date: today
+license: "CC BY"
+execute: 
+  warning: false
+echo: false
+---
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+# Introduction
+
+This project analyses baseline data from a water, sanitation and hygiene (WASH) project in Bangladesh run by Helvetas and funded by charity:water. The survey asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
+
+I analyzed responses by categories - administrative district (upazila) and gender - to identify differences by category with regards to length of time to collect water, amount of water collected, primary water source and handwashing practices pre- and post-intervention.
+
+# Methods
+
+This data was obtained from a charity:water project in Bangladesh run by Helvetas, a Swiss development NGO. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data. The data includes both pre and post-project surveys using the Household Water Insecurity Experiences (HWISE) Scale, which measures household water insecurity in an equivalent way across disparate cultural and ecological settings.
+
+# Background
+
+Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water.(1) In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (2), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households.(3)
+
+^1^ <https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh>\
+^2^ <https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/>\
+^3^ <https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820>
+
+```{r}
+library(here)
+library(tidyverse)
+library(readxl)
+library(gt)
+library(dplyr)
+library(knitr)
+library(ggplot2)
+library(ggthemes)
+library(scales)
+library(gridExtra)
+library(rmarkdown)
+```
+
+```{r}
+#Data import
+raw <- read_excel(here::here("data/raw/HwiseSatisfaction all data.xlsx"), na = c("", "NA", "N/A", "."))
+
+raw <- raw %>% mutate( across(where(is.integer), ~ replace(.x, is.na(.x), 0L)), across(where(is.double), ~ replace(.x, is.na(.x), 0)) )
+
+
+```
+
+# 
+
+```{r}
+#|results: hide
+#Prepare data
+
+processed <- raw |>
+
+mutate(primary_source = case_when(
+    primary_source == "Borehole with handpump"      ~ "Borehole_handpump",
+    primary_source == "Bottled water, sachet water"      ~ "Bottle_sachet",
+    primary_source == "PSF"      ~ "Pressure_sand_filter",
+    primary_source == "Public tap or standpipe"      ~ "Public_tap",
+    primary_source == "Rainwater collection"      ~ "Rain",
+    primary_source == "Surface water (river, dam, lake, pond, stream, canal, irrigation channels)"      ~ "river_lake",
+    TRUE ~ "other"))|>
+  
+#avg time to get water - all
+  mutate(avg_time_get_water= round(mean(total_time_to_get_water, na.rm = TRUE)),3) |>
+    relocate(avg_time_get_water, .after=total_time_to_get_water) |>
+
+#total water per household, per capita
+  mutate(total_water=(((num_25L_filled*25)+(num_20L_filled*20)+(num_15L_filled*15)+(num_10L_filled*10)+(num_5L_filled*5)))) |>
+      relocate(total_water, .after=other_containers) |>
+    mutate(water_per_cap=round(total_water/num_hh_members,2))|>
+      relocate(water_per_cap, .after=total_water)
+
+
+
+##break out water issues by town
+avg_by_upazila <- processed |>
+    group_by(survey_phase, upazila) |>
+  summarize(
+    avg_time_upazila = round(mean(total_time_to_get_water, na.rm = TRUE), 1),
+    avg_water_upazila = round(mean(water_per_cap, na.rm=TRUE),1),
+    median_water_upazila = round(median(water_per_cap, na.rm=TRUE),1),
+    min_water_upazila = min(water_per_cap, na.rm=TRUE),
+    max_water_upazila = round(max(water_per_cap, na.rm=TRUE),1)
+  )
+
+##count water sources by upazila
+water_by_upazila <- processed %>%
+  group_by(survey_phase, upazila) %>%
+  count(primary_source) |>
+  rename(value = n) |>
+  mutate(percent = round(value / sum(value) * 100, 1),
+  letter=substr(upazila,1,1))|> 
+  ungroup()
+
+
+##summarize when wash hands by gender
+cols <- c("when_wash_hands_after_poop","when_wash_hands_after_clean_baby","when_wash_hands_before_cook","when_wash_hands_before_eat",         "when_wash_hands_before_feed_child","when_wash_hands_before_pray","when_wash_hands_after_working_in_dirt")
+
+wash_by_gender <- processed %>%
+  group_by(survey_phase, gender) %>%
+  summarise(
+    n = n(),
+      across(all_of(cols), ~ sum(.x, na.rm = TRUE),
+                  .names = "sum_{.col}") %>%
+  mutate(
+  across(starts_with("sum_"), ~ round(.x / n, 1), .names = "pct_{.col}")
+) %>%
+  rename_with(~ sub("^pct_sum_", "pct_", .), starts_with("pct_")) %>%
+  ungroup()
+)
+
+#pivot wash_by_gender to long
+wash_by_gender2 <- subset(wash_by_gender, select=c(survey_phase,gender,pct_when_wash_hands_after_poop:pct_when_wash_hands_after_working_in_dirt)) 
+ 
+wash_by_gender2 <- rename(wash_by_gender2,after_poop=pct_when_wash_hands_after_poop,  after_clean_baby = pct_when_wash_hands_after_clean_baby, before_cook=pct_when_wash_hands_before_cook, before_eat=pct_when_wash_hands_before_eat, before_feed_child=pct_when_wash_hands_before_feed_child, before_pray=pct_when_wash_hands_before_pray, after_work_in_dirt=pct_when_wash_hands_after_working_in_dirt)
+
+wash_by_gender2_long <- wash_by_gender2 |>
+  pivot_longer(cols = after_poop:after_work_in_dirt,
+               names_to = "activity",
+               values_to = "value") |> 
+  mutate(value = value * 100)
+  
+wash_by_gender2_long_pre <- wash_by_gender2_long %>% filter (survey_phase== "Baseline")
+
+wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "Endline")  
+
+ # wash_by_gender2 |>
+#  pivot_longer(cols = after_poop:after_work_in_dirt,
+ #              names_to = "activity",
+#               values_to = "value") |> 
+#  mutate(value = value * 100)
+
+```
+
+# Results
+
+@tbl-avg-by-upazila shows both the amount of time (minutes) as well as amount of water (liters) people in each upazila spent daily to collect water before and after the project.
+
+Pre-intervention people in Paikgacha spent about 26% less time (42 minutes) than upazilas Koyra and Morrelganj, who both spent about 57 minutes. The average amount of time needed dropped dramatically from 52 minutes on average to 25 minutes on average - a 52% decrease.
+
+Interestingly, residents pre-intervention in Paikgacha also collected less water on average per day - almost half of what residents in Koyra collected on average (10.5 liters vs. 5.7 liters). The median amount of water that Paikgacha residents collect is approximately twice as much what residents in the other two upazilas collect daily, with a maximum value that is roughly five times Koyra's maximum value and over twice the maximum value of Morrelganj.\
+\
+Post-intervention, the amount of water collected by residents in Paikgacha remained about the same while it decreased for residents of Koyra and increased for residents of Morrelganj. Discussions with project staff would be necessary to understand this variability.
+
+```{r}
+#| label: tbl-avg-by-upazila
+#| tbl-cap: "average by upazila"
+#table by upazila
+
+avg_by_upazila |>
+  gt() |>
+  fmt_number(
+    columns=c(
+      avg_time_upazila,avg_water_upazila,median_water_upazila,min_water_upazila,max_water_upazila
+    ),
+    decimals=1
+  ) |>
+cols_label(
+  survey_phase = "survey",
+  avg_time_upazila = "avg time",
+  avg_water_upazila = "avg water",
+  median_water_upazila = "median water",
+  min_water_upazila = "minimum water",
+  max_water_upazila = "maximum water"
+) |>
+  
+gt::tab_header(
+  title = md("**Pre and post results by upazila**"),
+  subtitle = md("time to collect water and amount of water (liter) collected daily")
+  )
+  
+
+
+```
+
+@fig-avg-time-by-upzila shows the large decreases in each upazila in the average amount of time needed to get water pre- and post-intervention. The decreases were higher in Paikgacha (59.4%) and Koyra (58.4%), although residents also saved substantial time in Morrelganj (41.4% decrease).
+
+```{r}
+#| label: fig-avg-time-by-upzila
+#| fig-cap: "average time to get water by upzila pre and post project"
+
+avg_time_by_upazila_plot <- avg_by_upazila |>
+  ungroup() |>
+  complete(
+    upazila,survey_phase, 
+    fill = list(avg_time_upazila = 0)
+  )
+
+avg_time_by_upazila_plot |>
+  ggplot(aes(fill = survey_phase, x = upazila, y = avg_time_upazila)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  labs(
+    title = "Average time to get water pre & post project", 
+    x = "upazila",
+    y = "minutes"
+  ) +
+  geom_text(aes(label = avg_time_upazila),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal()
+```
+
+@fig-water-by-upzila shows the primary source of water for residents in the three upzilas. The main changes post-intervention were the increased use of pressure sand filters and the decrease of the use of open bodies of water, in particular in Morrelganj and Paikgacha, and bottled water in Paikgacha.\
+
+```{r}
+#| label: fig-water-by-upzila
+#| fig-cap: "water source by upzila pre and post project"
+
+water_by_upazila_plot <- water_by_upazila |>
+  mutate(primary_source = case_when(
+    primary_source == "Borehole_handpump" ~ "borehole with handpump",
+    primary_source == "Bottle_sachet" ~ "bottled water",
+    primary_source == "Pressure_sand_filter" ~ "pressure sand filter",
+    primary_source == "Public_tap" ~ "public tap / standpipe",
+    primary_source == "Rain" ~ "Rainwater collection",
+    primary_source == "river_lake" ~ "river, lake, other",
+    primary_source == "other" ~ "other",
+    .default = primary_source
+  )) |> 
+  complete(survey_phase, letter, primary_source, fill = list(value = 0, percent = 0))
+
+water_by_upazila_plot |>
+  ggplot(aes(fill = survey_phase, x = letter, y = percent)) +
+  facet_wrap(vars(primary_source),
+        axes = "all_x",
+        axis.labels = "all_x") +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  ggtitle("") +
+  labs(
+    title = "Primary source of water by upazila pre and post-project",
+    subtitle2 = "K =Koyra  M = Morrelganj  P = Paikgacha",
+    x = "water source",
+    y = "percent",
+    legend = "Phase",
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.30)))+
+    geom_text(aes(label = percent),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal() +
+  theme(panel.border = element_rect(colour = "black", fill = NA))
+
+```
+
+As @fig-wash-by-gender-pre and @fig-wash-by-gender-post show, both men and women almost universally washed their hands after defecating before the intervention. Pre-intervention, the majority washed their hands before eating and after doing manual labor. However, only smaller percentages of either gender washed their hands before feeding a child or after cleaning a baby. The areas with large gender differences - before cooking and before praying - may be due to gender norms in the culture - women are likely the cooks in the household and in Islam, it is men who go to the mosque five times a day to pray.
+
+Numbers increased slightly for some categories post-intervention (more people of both genders washed their hands before cooking) and decreased for others (fewer men washed their hands before praying but more women did), indicating hygiene training may have been insufficient.
+
+```{r}
+#| label: fig-wash-by-gender-pre
+#| echo: true
+#| fig-cap: When people wash their hands, by gender, pre-project
+
+# Prepare data with readable labels
+wash_by_gender_plot_pre <- wash_by_gender2_long_pre |>
+  mutate(activity = case_when(
+    activity == "after_poop" ~ "after poop",
+    activity == "after_clean_baby" ~ "after clean baby",
+    activity == "before_cook" ~ "before cook",
+    activity == "before_eat" ~ "before eat",
+    activity == "before_feed_child" ~ "before feed child",
+    activity == "before_pray" ~ "before pray",
+    activity == "after_work_in_dirt" ~ "after work in dirt",
+    .default = activity
+  )) 
+
+# Graph - when wash hands by gender
+wash_by_gender_plot_pre |>
+  ggplot(aes(fill = gender, x = activity, y = value)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_y_continuous(labels = scales::label_percent(scale = 1),
+                     expand = expansion(mult = c(0, 0.30))) +
+  scale_fill_brewer(palette = "Set2", name = "Gender") +
+  ggtitle("When people wash hands, by gender, pre-project") +
+  geom_text(aes(label = scales::percent(value, scale = 1, accuracy = 1)),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+ # coord_cartesian(ylim = c(0, 100)) + -not doing because have expansion for values at 100%
+  theme_minimal() 
+
+
+```
+
+```{r}
+#| label: fig-wash-by-gender-post
+#| echo: true
+#| fig-cap: When people wash their hands, by gender, post-project
+
+# Prepare data with readable labels
+wash_by_gender_plot_post <- wash_by_gender2_long_post |>
+  mutate(activity = case_when(
+    activity == "after_poop" ~ "after poop",
+    activity == "after_clean_baby" ~ "after clean baby",
+    activity == "before_cook" ~ "before cook",
+    activity == "before_eat" ~ "before eat",
+    activity == "before_feed_child" ~ "before feed child",
+    activity == "before_pray" ~ "before pray",
+    activity == "after_work_in_dirt" ~ "after work in dirt",
+    .default = activity
+  )) 
+
+# Graph - when wash hands by gender
+wash_by_gender_plot_post |>
+  ggplot(aes(fill = gender, x = activity, y = value)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_y_continuous(labels = scales::label_percent(scale = 1),
+                     expand = expansion(mult = c(0, 0.30))) +
+  scale_fill_brewer(palette = "Set2", name = "Gender") +
+  ggtitle("When people wash hands, by gender, post-project") +
+  geom_text(aes(label = scales::percent(value, scale = 1, accuracy = 1 )),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+ 
+   theme_minimal()
+#(axis.text=element_text(size=12)) 
+#theme(panel.grid.minor=element_blank(),
+ #       axis.title=element_text(size=14),
+  #      ,
+   #     panel.grid.major.y=element_line(linewidth=2))
+
+```
+
+# Conclusions
+
+The data shows the need for WASH projects in the three upazilas as well as results of the project.
+
+- Pre-intervention, only one upazila, Koyra, had a waterpump that served the majority of residents and other water sources were used in Morrelganj (open bodies of water, rainwater collection and pressure sand filters) and Paikgacha (bottled water and open bodies of water).
+
+- It took 40 minutes to almost an hour, on average, for residents of the three upazilas to collect water pre-intervention - a significant investment of time.
+
+- Hygiene knowledge was also limited to washing hands after defecating, working in the dirt before cooking and before eating. Rates of handwashing were low when people fed their children and after cleaning the baby.
+
+- Post-intervention, the time to collect water decreased significantly in all three upazilas, an average of 27.4 minutes.
+
+- The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
+
+- Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children; this shows the need for further hygiene education.
+
+# 
