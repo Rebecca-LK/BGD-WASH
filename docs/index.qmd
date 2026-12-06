@@ -1,7 +1,7 @@
 ---
 title: "HWISE pre- and post-WASH data from Bangladesh"
 author: "Rebecca Laes-Kushner"
-output: pdf_document
+output: html
 editor: visual
 source: Helvetas; charity:water
 date: today
@@ -23,11 +23,39 @@ I analyzed responses by categories - administrative district (upazila) and gende
 
 # Methods
 
-This data was obtained from a charity:water project in Bangladesh run by Helvetas, a Swiss development NGO. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data. The data includes both pre and post-project surveys using the Household Water Insecurity Experiences (HWISE) Scale, which measures household water insecurity in an equivalent way across disparate cultural and ecological settings.
+This data was obtained from Increasing Access to Improved WASH Services in Bangladesh (IWASH), a charity:water project in Bangladesh for which Helvetas, a Swiss development NGO, acted as technical and co-financing parter. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data. The data includes both pre and post-project surveys using the Household Water Insecurity Experiences (HWISE) Scale, which measures household water insecurity in an equivalent way across disparate cultural and ecological settings.
 
 # Background
 
 Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water.(1) In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (2), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households.(3)
+
+The IWASH project provided the following services:
+
+- Installation of Climate Resilient Water points:
+
+  - Well with Handpump
+
+  - Solar operated Pond Sand Filter
+
+  - Piped system – Treated Surface water to Solar Powered Pump
+
+  - Piped System – Deep Borehole to Solar Powered Pump
+
+  - Arsenic iron removal Plant (AIRP) Desalination Plant (Reverse Osmosis-RO) at community level
+
+- Solar operated Rainwater Harvesting System at School, Piped system:
+
+  - Deep Borehole with water purification to Solar Powered Pump at School
+
+- Installation of Climate Resilient Sanitation facilities:
+
+  - Wash Block with Septic Tank at School
+
+  - Attached Toilet at community
+
+- Publish health Promotion (PHP) activities, including hygiene promotion sessions
+
+- Capacity building for wash mechanics and community training on health issues
 
 ^1^ <https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh>\
 ^2^ <https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/>\
