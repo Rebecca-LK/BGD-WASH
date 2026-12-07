@@ -28,42 +28,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
 }
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
 }
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
 }
-</style>
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="index_files/libs/clipboard/clipboard.min.js"></script>
@@ -119,8 +103,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<hr>
-<hr>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
 <p>This project analyses baseline data from a water, sanitation and hygiene (WASH) project in Bangladesh run by Helvetas and funded by charity:water. The survey asks about access to water, water issues, handwashing practices and defecation (pooping) practices.</p>
@@ -132,16 +114,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="background" class="level1">
 <h1>Background</h1>
-<p>Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water.(1) In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (2), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households.(3)</p>
+<p>Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water (<span class="citation" data-cites="CPINTL2025">Community Partners International (<a href="#ref-CPINTL2025" role="doc-biblioref">2025</a>)</span>). In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (<span class="citation" data-cites="GWSC2025">Global Water and Sanitation Center (<a href="#ref-GWSC2025" role="doc-biblioref">2025</a>)</span>), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households (<span class="citation" data-cites="WHO2025">World Health Organization (<a href="#ref-WHO2025" role="doc-biblioref">n.d.</a>)</span>).</p>
 <p>The IWASH project provided the following services:</p>
 <ul>
 <li><p>Installation of Climate Resilient Water points:</p>
 <ul>
-<li><p>Well with Handpump</p></li>
-<li><p>Solar operated Pond Sand Filter</p></li>
-<li><p>Piped system – Treated Surface water to Solar Powered Pump</p></li>
-<li><p>Piped System – Deep Borehole to Solar Powered Pump</p></li>
-<li><p>Arsenic iron removal Plant (AIRP) Desalination Plant (Reverse Osmosis-RO) at community level</p></li>
+<li>Well with Handpump</li>
+<li>Solar operated Pond Sand Filter</li>
+<li>Piped system – Treated Surface water to Solar Powered Pump</li>
+<li>Piped System – Deep Borehole to Solar Powered Pump</li>
+<li>Arsenic iron removal Plant (AIRP) Desalination Plant (Reverse Osmosis-RO) at community level</li>
 </ul></li>
 <li><p>Solar operated Rainwater Harvesting System at School, Piped system:</p>
 <ul>
@@ -149,16 +131,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li><p>Installation of Climate Resilient Sanitation facilities:</p>
 <ul>
-<li><p>Wash Block with Septic Tank at School</p></li>
-<li><p>Attached Toilet at community</p></li>
+<li>Wash Block with Septic Tank at School</li>
+<li>Attached Toilet at community</li>
 </ul></li>
 <li><p>Publish health Promotion (PHP) activities, including hygiene promotion sessions</p></li>
 <li><p>Capacity building for wash mechanics and community training on health issues</p></li>
 </ul>
-<p>Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water (<span class="citation" data-cites="CPINTL2025">@CPINTL2025</span>). In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (<span class="citation" data-cites="GWSC2025">@GWSC2025</span>), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households (<span class="citation" data-cites="WHO2025">@WHO2025</span>).</p>
-<p><sup>1</sup> <a href="https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh" class="uri">https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh</a><br>
-<sup>2</sup> <a href="https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/" class="uri">https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/</a><br>
-<sup>3</sup> <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820" class="uri">https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820</a></p>
 </section>
 <section id="section" class="level1">
 <h1></h1>
@@ -178,23 +156,23 @@ Table&nbsp;1: average by upazila
 </figcaption>
 <div aria-describedby="tbl-avg-by-upazila-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="jakddkccea" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jakddkccea table {
+<div id="rdnhcfewjy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#rdnhcfewjy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jakddkccea thead, #jakddkccea tbody, #jakddkccea tfoot, #jakddkccea tr, #jakddkccea td, #jakddkccea th {
+#rdnhcfewjy thead, #rdnhcfewjy tbody, #rdnhcfewjy tfoot, #rdnhcfewjy tr, #rdnhcfewjy td, #rdnhcfewjy th {
   border-style: none;
 }
 
-#jakddkccea p {
+#rdnhcfewjy p {
   margin: 0;
   padding: 0;
 }
 
-#jakddkccea .gt_table {
+#rdnhcfewjy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -220,12 +198,12 @@ Table&nbsp;1: average by upazila
   border-left-color: #D3D3D3;
 }
 
-#jakddkccea .gt_caption {
+#rdnhcfewjy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jakddkccea .gt_title {
+#rdnhcfewjy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -237,7 +215,7 @@ Table&nbsp;1: average by upazila
   border-bottom-width: 0;
 }
 
-#jakddkccea .gt_subtitle {
+#rdnhcfewjy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -249,7 +227,7 @@ Table&nbsp;1: average by upazila
   border-top-width: 0;
 }
 
-#jakddkccea .gt_heading {
+#rdnhcfewjy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -261,13 +239,13 @@ Table&nbsp;1: average by upazila
   border-right-color: #D3D3D3;
 }
 
-#jakddkccea .gt_bottom_border {
+#rdnhcfewjy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jakddkccea .gt_col_headings {
+#rdnhcfewjy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -282,7 +260,7 @@ Table&nbsp;1: average by upazila
   border-right-color: #D3D3D3;
 }
 
-#jakddkccea .gt_col_heading {
+#rdnhcfewjy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -302,7 +280,7 @@ Table&nbsp;1: average by upazila
   overflow-x: hidden;
 }
 
-#jakddkccea .gt_column_spanner_outer {
+#rdnhcfewjy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -314,15 +292,15 @@ Table&nbsp;1: average by upazila
   padding-right: 4px;
 }
 
-#jakddkccea .gt_column_spanner_outer:first-child {
+#rdnhcfewjy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jakddkccea .gt_column_spanner_outer:last-child {
+#rdnhcfewjy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jakddkccea .gt_column_spanner {
+#rdnhcfewjy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -334,11 +312,11 @@ Table&nbsp;1: average by upazila
   width: 100%;
 }
 
-#jakddkccea .gt_spanner_row {
+#rdnhcfewjy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jakddkccea .gt_group_heading {
+#rdnhcfewjy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -364,7 +342,7 @@ Table&nbsp;1: average by upazila
   text-align: left;
 }
 
-#jakddkccea .gt_empty_group_heading {
+#rdnhcfewjy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -379,15 +357,15 @@ Table&nbsp;1: average by upazila
   vertical-align: middle;
 }
 
-#jakddkccea .gt_from_md > :first-child {
+#rdnhcfewjy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jakddkccea .gt_from_md > :last-child {
+#rdnhcfewjy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jakddkccea .gt_row {
+#rdnhcfewjy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -406,7 +384,7 @@ Table&nbsp;1: average by upazila
   overflow-x: hidden;
 }
 
-#jakddkccea .gt_stub {
+#rdnhcfewjy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -419,7 +397,7 @@ Table&nbsp;1: average by upazila
   padding-right: 5px;
 }
 
-#jakddkccea .gt_stub_row_group {
+#rdnhcfewjy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -433,15 +411,15 @@ Table&nbsp;1: average by upazila
   vertical-align: top;
 }
 
-#jakddkccea .gt_row_group_first td {
+#rdnhcfewjy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jakddkccea .gt_row_group_first th {
+#rdnhcfewjy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jakddkccea .gt_summary_row {
+#rdnhcfewjy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -451,16 +429,16 @@ Table&nbsp;1: average by upazila
   padding-right: 5px;
 }
 
-#jakddkccea .gt_first_summary_row {
+#rdnhcfewjy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jakddkccea .gt_first_summary_row.thick {
+#rdnhcfewjy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jakddkccea .gt_last_summary_row {
+#rdnhcfewjy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -470,7 +448,7 @@ Table&nbsp;1: average by upazila
   border-bottom-color: #D3D3D3;
 }
 
-#jakddkccea .gt_grand_summary_row {
+#rdnhcfewjy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -480,7 +458,7 @@ Table&nbsp;1: average by upazila
   padding-right: 5px;
 }
 
-#jakddkccea .gt_first_grand_summary_row {
+#rdnhcfewjy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -490,7 +468,7 @@ Table&nbsp;1: average by upazila
   border-top-color: #D3D3D3;
 }
 
-#jakddkccea .gt_last_grand_summary_row_top {
+#rdnhcfewjy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -500,11 +478,11 @@ Table&nbsp;1: average by upazila
   border-bottom-color: #D3D3D3;
 }
 
-#jakddkccea .gt_striped {
+#rdnhcfewjy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jakddkccea .gt_table_body {
+#rdnhcfewjy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -513,7 +491,7 @@ Table&nbsp;1: average by upazila
   border-bottom-color: #D3D3D3;
 }
 
-#jakddkccea .gt_footnotes {
+#rdnhcfewjy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -527,7 +505,7 @@ Table&nbsp;1: average by upazila
   border-right-color: #D3D3D3;
 }
 
-#jakddkccea .gt_footnote {
+#rdnhcfewjy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -536,7 +514,7 @@ Table&nbsp;1: average by upazila
   padding-right: 5px;
 }
 
-#jakddkccea .gt_sourcenotes {
+#rdnhcfewjy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -550,7 +528,7 @@ Table&nbsp;1: average by upazila
   border-right-color: #D3D3D3;
 }
 
-#jakddkccea .gt_sourcenote {
+#rdnhcfewjy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -558,72 +536,72 @@ Table&nbsp;1: average by upazila
   padding-right: 5px;
 }
 
-#jakddkccea .gt_left {
+#rdnhcfewjy .gt_left {
   text-align: left;
 }
 
-#jakddkccea .gt_center {
+#rdnhcfewjy .gt_center {
   text-align: center;
 }
 
-#jakddkccea .gt_right {
+#rdnhcfewjy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jakddkccea .gt_font_normal {
+#rdnhcfewjy .gt_font_normal {
   font-weight: normal;
 }
 
-#jakddkccea .gt_font_bold {
+#rdnhcfewjy .gt_font_bold {
   font-weight: bold;
 }
 
-#jakddkccea .gt_font_italic {
+#rdnhcfewjy .gt_font_italic {
   font-style: italic;
 }
 
-#jakddkccea .gt_super {
+#rdnhcfewjy .gt_super {
   font-size: 65%;
 }
 
-#jakddkccea .gt_footnote_marks {
+#rdnhcfewjy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jakddkccea .gt_asterisk {
+#rdnhcfewjy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jakddkccea .gt_indent_1 {
+#rdnhcfewjy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jakddkccea .gt_indent_2 {
+#rdnhcfewjy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jakddkccea .gt_indent_3 {
+#rdnhcfewjy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jakddkccea .gt_indent_4 {
+#rdnhcfewjy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jakddkccea .gt_indent_5 {
+#rdnhcfewjy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jakddkccea .katex-display {
+#rdnhcfewjy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jakddkccea div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#rdnhcfewjy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -743,35 +721,6 @@ Figure&nbsp;2: water source by upzila pre and post project
 <p>As <a href="#fig-wash-by-gender-pre" class="quarto-xref">Figure&nbsp;3</a> and <a href="#fig-wash-by-gender-post" class="quarto-xref">Figure&nbsp;4</a> show, both men and women almost universally washed their hands after defecating before the intervention. Pre-intervention, the majority washed their hands before eating and after doing manual labor. However, only smaller percentages of either gender washed their hands before feeding a child or after cleaning a baby. The areas with large gender differences - before cooking and before praying - may be due to gender norms in the culture - women are likely the cooks in the household and in Islam, it is men who go to the mosque five times a day to pray.</p>
 <p>Numbers increased slightly for some categories post-intervention (more people of both genders washed their hands before cooking) and decreased for others (fewer men washed their hands before praying but more women did), indicating hygiene training may have been insufficient.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare data with readable labels</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>wash_by_gender_plot_pre <span class="ot">&lt;-</span> wash_by_gender2_long_pre <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">activity =</span> <span class="fu">case_when</span>(</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_poop"</span> <span class="sc">~</span> <span class="st">"after poop"</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_clean_baby"</span> <span class="sc">~</span> <span class="st">"after clean baby"</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_cook"</span> <span class="sc">~</span> <span class="st">"before cook"</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_eat"</span> <span class="sc">~</span> <span class="st">"before eat"</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_feed_child"</span> <span class="sc">~</span> <span class="st">"before feed child"</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_pray"</span> <span class="sc">~</span> <span class="st">"before pray"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_work_in_dirt"</span> <span class="sc">~</span> <span class="st">"after work in dirt"</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> activity</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )) </span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Graph - when wash hands by gender</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>wash_by_gender_plot_pre <span class="sc">|&gt;</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">fill =</span> gender, <span class="at">x =</span> activity, <span class="at">y =</span> value)) <span class="sc">+</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>()) <span class="sc">+</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_wrap</span>(<span class="dv">13</span>)) <span class="sc">+</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.30</span>))) <span class="sc">+</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>, <span class="at">name =</span> <span class="st">"Gender"</span>) <span class="sc">+</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"When people wash hands, by gender, pre-project"</span>) <span class="sc">+</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">percent</span>(value, <span class="at">scale =</span> <span class="dv">1</span>, <span class="at">accuracy =</span> <span class="dv">1</span>)),</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.9</span>),</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>,</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">colour =</span> <span class="st">"black"</span>,</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a> <span class="co"># coord_cartesian(ylim = c(0, 100)) + -not doing because have expansion for values at 100%</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-wash-by-gender-pre" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -786,40 +735,6 @@ Figure&nbsp;3: When people wash their hands, by gender, pre-project
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare data with readable labels</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>wash_by_gender_plot_post <span class="ot">&lt;-</span> wash_by_gender2_long_post <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">activity =</span> <span class="fu">case_when</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_poop"</span> <span class="sc">~</span> <span class="st">"after poop"</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_clean_baby"</span> <span class="sc">~</span> <span class="st">"after clean baby"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_cook"</span> <span class="sc">~</span> <span class="st">"before cook"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_eat"</span> <span class="sc">~</span> <span class="st">"before eat"</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_feed_child"</span> <span class="sc">~</span> <span class="st">"before feed child"</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"before_pray"</span> <span class="sc">~</span> <span class="st">"before pray"</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    activity <span class="sc">==</span> <span class="st">"after_work_in_dirt"</span> <span class="sc">~</span> <span class="st">"after work in dirt"</span>,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">.default =</span> activity</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  )) </span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Graph - when wash hands by gender</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>wash_by_gender_plot_post <span class="sc">|&gt;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">fill =</span> gender, <span class="at">x =</span> activity, <span class="at">y =</span> value)) <span class="sc">+</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>()) <span class="sc">+</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_wrap</span>(<span class="dv">13</span>)) <span class="sc">+</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.30</span>))) <span class="sc">+</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>, <span class="at">name =</span> <span class="st">"Gender"</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"When people wash hands, by gender, post-project"</span>) <span class="sc">+</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">percent</span>(value, <span class="at">scale =</span> <span class="dv">1</span>, <span class="at">accuracy =</span> <span class="dv">1</span> )),</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.9</span>),</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>,</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>            <span class="at">colour =</span> <span class="st">"black"</span>,</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>            <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme_minimal</span>()</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#(axis.text=element_text(size=12)) </span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#theme(panel.grid.minor=element_blank(),</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a> <span class="co">#       axis.title=element_text(size=14),</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="co">#      ,</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>   <span class="co">#     panel.grid.major.y=element_line(linewidth=2))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-wash-by-gender-post" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -845,12 +760,20 @@ Figure&nbsp;4: When people wash their hands, by gender, post-project
 <li><p>The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.</p></li>
 <li><p>Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children; this shows the need for further hygiene education.</p></li>
 </ul>
-</section>
-<section id="section-1" class="level1">
-<h1></h1>
+
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section></div></main>
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-CPINTL2025" class="csl-entry" role="listitem">
+Community Partners International. 2025. <em>When Water Comes Home: Safe Water in Rural <span>Bangladesh</span></em>. <a href="https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh">https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh</a>.
+</div>
+<div id="ref-GWSC2025" class="csl-entry" role="listitem">
+Global Water and Sanitation Center. 2025. <em>Bangladesh Toilet Conference 2025: The Future of Sanitation</em>. <a href="https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/">https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/</a>.
+</div>
+<div id="ref-WHO2025" class="csl-entry" role="listitem">
+World Health Organization. n.d. <em>Indicator Metadata Registry Details</em>. Accessed December 13, 2025. <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820">https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820</a>.
+</div>
+</div></section><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

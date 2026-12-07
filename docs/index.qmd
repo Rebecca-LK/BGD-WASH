@@ -5,10 +5,11 @@ output: html
 editor: visual
 source: Helvetas; charity:water
 date: 10 February 2026
+bibliography: ../references.bib
 license: "CC BY"
 execute: 
   warning: false
-echo: false
+  echo: false
 ---
 
 # Introduction
@@ -23,20 +24,16 @@ This data was obtained from Increasing Access to Improved WASH Services in Bangl
 
 # Background
 
-Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water.(1) In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (2), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households.(3)
+Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water (@CPINTL2025). In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (@GWSC2025), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households (@WHO2025).
 
 The IWASH project provided the following services:
 
 - Installation of Climate Resilient Water points:
 
   - Well with Handpump
-
   - Solar operated Pond Sand Filter
-
   - Piped system – Treated Surface water to Solar Powered Pump
-
   - Piped System – Deep Borehole to Solar Powered Pump
-
   - Arsenic iron removal Plant (AIRP) Desalination Plant (Reverse Osmosis-RO) at community level
 
 - Solar operated Rainwater Harvesting System at School, Piped system:
@@ -46,18 +43,11 @@ The IWASH project provided the following services:
 - Installation of Climate Resilient Sanitation facilities:
 
   - Wash Block with Septic Tank at School
-
   - Attached Toilet at community
 
 - Publish health Promotion (PHP) activities, including hygiene promotion sessions
 
 - Capacity building for wash mechanics and community training on health issues
-
-Access to clean water and sanitation remain challenges in Bangladesh. 70 million people, or 41% of the population, do not have access to clean drinking water (@CPINTL2025). In addition, according to the Toilet Conference 2025: The Future of Sanitation, only 39% of residents have their own safely managed sanitation facilities (@GWSC2025), defined by the World Health Organization as flush or pour flush or piped sewer systems, septic tanks or pit latrines and composting toilets, which are not shared with other households (@WHO2025).
-
-^1^ <https://cpintl.org/type/impact-story/when-water-comes-home-safe-water-in-rural-bangladesh>\
-^2^ <https://www.gwsc.ait.ac.th/bangladesh-toilet-conference-2025-the-future-of-sanitation/>\
-^3^ <https://www.who.int/data/gho/indicator-metadata-registry/imr-details/4820>
 
 ```{r}
 library(here)
@@ -295,7 +285,6 @@ Numbers increased slightly for some categories post-intervention (more people of
 
 ```{r}
 #| label: fig-wash-by-gender-pre
-#| echo: true
 #| fig-cap: When people wash their hands, by gender, pre-project
 
 # Prepare data with readable labels
@@ -333,7 +322,6 @@ wash_by_gender_plot_pre |>
 
 ```{r}
 #| label: fig-wash-by-gender-post
-#| echo: true
 #| fig-cap: When people wash their hands, by gender, post-project
 
 # Prepare data with readable labels
@@ -388,4 +376,3 @@ The data shows the need for WASH projects in the three upazilas as well as resul
 - The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
 
 - Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children; this shows the need for further hygiene education.
-
