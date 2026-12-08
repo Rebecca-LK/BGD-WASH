@@ -14,7 +14,7 @@ execute:
 
 # Introduction
 
-This project analyses baseline data from a water, sanitation and hygiene (WASH) project in Bangladesh run by Helvetas and funded by charity:water. The survey asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
+This project analyses baseline and endline data from a water, sanitation and hygiene (WASH) project in Bangladesh run by Helvetas and funded by charity:water. The survey asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
 
 I analyzed responses by categories - administrative district (upazila) and gender - to identify differences by category with regards to length of time to collect water, amount of water collected, primary water source and handwashing practices pre- and post-intervention.
 
