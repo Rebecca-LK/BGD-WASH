@@ -1,5 +1,5 @@
 ---
-title: "Pre- and post-project HWISE (WASH) data from Bangladesh"
+title: "Analysis of pre- and post-project HWISE (WASH) data from Bangladesh"
 author: "Rebecca Laes-Kushner"
 output: html
 editor: visual
