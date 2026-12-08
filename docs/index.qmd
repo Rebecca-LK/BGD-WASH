@@ -14,13 +14,13 @@ execute:
 
 # Introduction
 
-This project analyses baseline and endline data from a water, sanitation and hygiene (WASH) project in Bangladesh run by Helvetas and funded by charity:water. The survey asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
+What are the water, sanitation and hygiene (WASH) needs in rural Bangaldesh? How can WASH projects improve access to WASH services as well as increase knowledge of proper hygiene practices? \
+\
+This analysis looks at baseline and endline Household Water Insecurity Experiences (HWISE) Scale data from a WASH project in Bangladesh. HWISE measures household water insecurity in an equivalent way across disparate cultural and ecological settings and asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
 
-I analyzed responses by categories - administrative district (upazila) and gender - to identify differences by category with regards to length of time to collect water, amount of water collected, primary water source and handwashing practices pre- and post-intervention.
+# Data
 
-# Methods
-
-This data was obtained from Increasing Access to Improved WASH Services in Bangladesh (IWASH), a charity:water project in Bangladesh for which Helvetas, a Swiss development NGO, acted as technical and co-financing parter. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data. The data includes both pre and post-project surveys using the Household Water Insecurity Experiences (HWISE) Scale, which measures household water insecurity in an equivalent way across disparate cultural and ecological settings.
+This data was obtained from Increasing Access to Improved WASH Services in Bangladesh (IWASH), a charity:water project in Bangladesh for which Helvetas, a Swiss development NGO, acted as technical and co-financing parter. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data.
 
 # Background
 
@@ -48,6 +48,8 @@ The IWASH project provided the following services:
 - Publish health Promotion (PHP) activities, including hygiene promotion sessions
 
 - Capacity building for wash mechanics and community training on health issues
+
+The HWISE data was analyzed by categories - administrative district (upazila) and gender - to identify differences by category with regards to length of time to collect water, amount of water collected, primary water source and handwashing practices pre- and post-intervention.
 
 ```{r}
 library(here)
