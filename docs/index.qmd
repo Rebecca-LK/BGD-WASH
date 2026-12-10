@@ -51,7 +51,7 @@ The IWASH project provided the following services:
 
 The HWISE data was analyzed by categories - administrative district (upazila) and gender - to identify differences by category with regards to length of time to collect water, amount of water collected, primary water source and handwashing practices pre- and post-intervention.
 
-Caveat: while the number of baseline and endline respondents in Koyra were 221 and 226 respectively and 121 and 119 in Morrelganj, only 63 and 60 people filled out the baseline and endline surveys, respectively, in Paikgacha. It is not known if the town was smaller or enumerators were not able to reach as many people.
+*Caveat: while the number of baseline and endline respondents in Koyra were 221 and 226 respectively and 121 and 119 in Morrelganj, only 63 and 60 people filled out the baseline and endline surveys, respectively, in Paikgacha. It is not known if the town was smaller or enumerators were not able to reach as many people.*
 
 ```{r}
 library(here)
@@ -814,10 +814,55 @@ hwise_bathe_up |>
 #  theme(panel.border = element_rect(colour = "black", fill = NA))
 
 
+```
+
+Another important question in HWISE is whether people had enough water to wash their hands, since hygiene training is an important component of WASH projects. The data shows that a fifth to a quarter of residents "always", "often" or "sometimes" lacked sufficient water pre-intervention (26% in Koyra, 20% in Morrelganj and 24% in Paikgacha), post-intervention the situation reversed, with 77% - 99% denoting they never have that problem.
+
+```{r}
+#| label: fig-hands
+#| fig-cap: "insufficient water to wash hands, pre and post"
+
+#table for hands
+hwise_hands<- hwise_long_upazila |>
+  dplyr::filter(question=='hands') |> 
+  dplyr::mutate(
+    denominator = dplyr::case_when(
+      upazila=="Koyra" & survey_phase == "Baseline" ~ 221,
+      upazila=="Koyra" & survey_phase == "Endline" ~ 226,
+      upazila=="Morrelganj" & survey_phase == "Baseline" ~121,
+      upazila=="Morrelganj" & survey_phase == "Endline" ~ 119,
+      upazila=="Paikgacha" & survey_phase == "Baseline" ~ 63,
+      upazila=="Paikgacha" & survey_phase == "Endline" ~ 60,
+      .default = NA_real_
+    ),
+    pct = round(n/denominator, digits = 2)
+  ) |>
+  dplyr::select(upazila, survey_phase, question, response, n, pct)
 
 
-
-
+#graph for ashamed
+hwise_hands |>
+  ggplot(aes(fill = survey_phase, x = response, y = pct)) +
+  geom_col(position = position_dodge()) +
+  facet_wrap(vars(upazila),
+             ncol=1,
+             axes = "all_x",
+             axis.labels = "all_x") +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = expansion(mult = c(0, 0.30))
+  ) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  labs(
+    title = "Insufficient water to wash hands, pre & post project", 
+  ) +
+  geom_text(aes(label = scales::percent(pct, accuracy = 1)),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal()
 ```
 
 # Conclusions
@@ -834,6 +879,8 @@ The data shows the need for WASH projects in the three upazilas as well as resul
 
 - The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
 
-- Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children; this shows the need for further hygiene education.
-
 - The HWISE data on perceptions and experiences show a marked improvement in people's quality of life - staggering improvements, in many categories.
+
+- Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children.
+
+- However, given the responses post-intervention that show most people have sufficient water to wash their hands, the disparity between when they choose to wash, despite the availability of water, and when they should be washing highlights the need for further hygiene education rather than solely infrastructure improvements.
