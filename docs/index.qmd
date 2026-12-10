@@ -611,6 +611,54 @@ hwise_ashamed_sum |>
   theme_minimal()
 ```
 
+Regarding the need to change food because of a lack of water (@fig-food-upazila), the biggest improvement was seen in Koyra, where the percent of people who never had to change food rose from 18% to 46%, followed by Morrelganj, which had a 100% increase in people who never had this problem post-project.
+
+```{r}
+#| label: fig-food-upazila
+#| fig-cap: "had to change food because of water problems, pre and post"
+
+#table for food by upazila
+hwise_food_up<- hwise_long_upazila |>
+  dplyr::filter(question =="food") |> 
+  dplyr::mutate(pct = round(n/405, digits = 2)) |>
+  dplyr::select(upazila, survey_phase, question, response, n, pct)
+
+
+hwise_food_up |>
+  ggplot(aes(x = response, y = pct, fill = survey_phase)) +
+  geom_col(position = position_dodge(width = 0.9)) +
+  geom_text(
+    aes(label = scales::percent(pct, accuracy = 1)),
+    position = position_dodge(width = 0.9),
+    vjust = -0.5,
+    size = 3
+  ) +
+  facet_wrap(
+    vars(upazila, question), 
+      ncol=1,
+      labeller = label_wrap_gen(), 
+      scales = "free_x",
+      axes = "all_x",
+      axis.labels= "all_x"
+    ) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  scale_y_continuous(
+    labels = scales::label_percent(accuracy = 1),
+    expand = expansion(mult = c(0, 0.30))
+    )+
+  labs(
+    title = "Had to change food because of water problems, by upazila, pre & post project") +
+  theme_minimal() +
+  theme(
+  strip.text = element_text(face = "bold"))
+
+
+
+
+
+```
+
 ```{r}
 #| label: fig-hwise
 #| fig-cap: People's experiences with water in past 4 weeks
