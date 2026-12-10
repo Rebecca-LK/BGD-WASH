@@ -14,7 +14,7 @@ execute:
 
 # Introduction
 
-What are the water, sanitation and hygiene (WASH) needs in rural Bangaldesh? How can WASH projects improve access to WASH services as well as increase knowledge of proper hygiene practices? \
+What are the water, sanitation and hygiene (WASH) needs in rural Bangaldesh? How can WASH projects improve access to WASH services as well as increase knowledge of proper hygiene practices?\
 \
 This analysis looks at baseline and endline Household Water Insecurity Experiences (HWISE) Scale data from a WASH project in Bangladesh. HWISE measures household water insecurity in an equivalent way across disparate cultural and ecological settings and asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
 
@@ -78,7 +78,7 @@ raw <- raw %>% mutate( across(where(is.integer), ~ replace(.x, is.na(.x), 0L)), 
 
 ```{r}
 #|results: hide
-#Prepare data
+#Prepare background data
 
 processed <- raw |>
 
@@ -155,12 +155,106 @@ wash_by_gender2_long_pre <- wash_by_gender2_long %>% filter (survey_phase== "Bas
 
 wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "Endline")  
 
- # wash_by_gender2 |>
-#  pivot_longer(cols = after_poop:after_work_in_dirt,
- #              names_to = "activity",
-#               values_to = "value") |> 
-#  mutate(value = value * 100)
 
+```
+
+```{r}
+#|results: hide
+#prepare HWISE data
+
+#4weeks_worry_not_water
+#4weeks_angry_about_water
+#4weeks_water_interrupted
+#4weeks_no_laundry_water
+#4weeks_change_plans_because_water
+#4weeks_change_food_because_water
+#4weeks_not_wash_hands_because_water
+#4weeks_not_bathe_because_water
+#4weeks_lack_drinking_water
+#4weeks_sleep_thirsty_because_water
+#4weeks_no_water_at_all
+#4weeks_feel_ashamed_because_water
+
+
+#Always (More than 20 times in last 4 weeks) 
+#Often (10-20 times in last 4 weeks) 
+#Sometimes (3–10 times in the last 4 weeks) 
+#Rarely (1–2 times in the last 4 weeks) 
+#Never
+
+
+##create HWISE table
+  hwise<- select(processed, 3, 5, 116:127) 
+  
+#change column names
+  hwise <- rename(
+    hwise, 
+          worry = '4weeks_worry_not_water', 
+          angry='4weeks_angry_about_water',
+          interrupted='4weeks_water_interrupted',
+          laundry='4weeks_no_laundry_water', 
+          plans= '4weeks_change_plans_because_water', 
+          food= '4weeks_change_food_because_water', 
+          hands= '4weeks_not_wash_hands_because_water', 
+          bathe= '4weeks_not_bathe_because_water', 
+          drink='4weeks_lack_drinking_water', 
+          sleep='4weeks_sleep_thirsty_because_water', 
+          none='4weeks_no_water_at_all', 
+          ashamed='4weeks_feel_ashamed_because_water'
+              )
+ 
+#shorten values
+  hwise <- hwise |>
+    mutate(across(
+      where(\(x) is.character(x) || is.factor(x) || haven::is.labelled(x)),
+      \(x) {
+        x <- as.character(x)
+        dplyr::recode(
+          x,
+         "Always (More than 20 times in last 4 weeks)" =  "always",
+          "Often (10-20 times in last 4 weeks)" = "often",
+          "Sometimes (3–10 times in the last 4 weeks)" = "sometimes",
+          "Rarely (1–2 times in the last 4 weeks)" = "rarely",
+         "Never" = "never"
+        )
+      }
+    ))
+   
+response_order <- c("always", "often", "sometimes", "rarely", "never", "N/A")
+
+#pivot table - breakout by upazila
+hwise_long_upazila <- hwise |>
+    tidyr::pivot_longer(
+      cols = worry:ashamed,
+      names_to = "question",
+      values_to = "response",
+      values_transform = list(response = as.character)     
+    ) |>
+    dplyr::count(upazila, survey_phase, question, response, name = "n") |>
+   dplyr:: mutate(response = factor
+                (response,
+                levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
+                )) |>
+   dplyr::arrange(upazila, survey_phase, question, response)
+
+
+
+#pivot table - totals by question (no upazila)
+hwise_long_sum <- hwise |>
+  tidyr::pivot_longer(
+    cols = worry:ashamed,
+    names_to = "question",
+    values_to = "response",
+    values_transform = list(response = as.character)  
+  ) |>
+  dplyr::count(survey_phase, question, response, name = "n") |>
+  dplyr:: mutate(response = factor
+                   (response,
+                     levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
+                   )) |>
+    dplyr::arrange(survey_phase, question, response)
+
+  
 ```
 
 # Results
@@ -316,7 +410,6 @@ wash_by_gender_plot_pre |>
             vjust = -0.5,
             colour = "black",
             size = 3) +
- # coord_cartesian(ylim = c(0, 100)) + -not doing because have expansion for values at 100%
   theme_minimal() 
 
 
@@ -360,6 +453,193 @@ wash_by_gender_plot_post |>
  #       axis.title=element_text(size=14),
   #      ,
    #     panel.grid.major.y=element_line(linewidth=2))
+
+```
+
+The HWISE survey asks about people's experiences with water in the prior four weeks - how often they:
+
+- were worried about not having water
+
+- were angry about not having water
+
+- had interrupted water
+
+- did not have water for laundry
+
+- had to change their plans because of water problems
+
+- had to change their food because of water problems
+
+- could not wash their hands because of insufficient water
+
+- could not bathe because of insufficient water
+
+- did not have enough water to drink
+
+- went to bed thirsty because of insufficient water
+
+- had no water at all
+
+- felt ashamed because of water problems.
+
+@fig-worry shows dramatic changes in worries about water. Pre-project, 36% of residents always or often worried about water, while post-project, only 1% did and 90% rarely or never worried.
+
+```{r}
+#| label: fig-worry
+#| fig-cap: "worried about water, pre and post"
+
+#table for worry
+hwise_worry<- hwise_long_upazila |>
+  dplyr::filter(question=='worry') |>  
+  dplyr::select(upazila, survey_phase, question, response, n)
+
+hwise_worry_sum<- hwise_long_sum |>
+  dplyr::filter(question=='worry') |>  
+  dplyr::select(survey_phase, question, response, n)
+
+#graph for worry
+hwise_worry_sum |>
+  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  labs(
+    title = "Worried about water, pre & post project", 
+    x = "answer",
+    y = "#"
+  ) +
+  geom_text(aes(label = n),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal()
+
+
+
+#pivot table - totals by question (no upazila)
+  hwise_long_worry <- hwise |>
+  pivot_longer(
+    cols = worry,
+    names_to = "question",
+    values_to = "response"
+  ) |>
+  count(survey_phase, question, response, name = "n")
+
+  
+  
+
+```
+
+@fig-angry and @fig-ashamed show similar dramatic changes, from only 30 people (7%) never angry about having water to 260 (64%) and the percent of people always or often angry dropping from 27% to 1%. The percent of people who were ashamed of having water problems also dropped, from 73% who rarely or never were ashamed to 98% - almost every resident.
+
+```{r}
+#| label: fig-angry
+#| fig-cap: "angry about not having water, pre and post"
+
+#table for angry
+hwise_angry<- hwise_long_upazila |>
+  dplyr::filter(question=='angry') |>  
+  dplyr::select(upazila, survey_phase, question, response, n)
+
+hwise_angry_sum<- hwise_long_sum |>
+  dplyr::filter(question=='angry') |>  
+  dplyr::select(survey_phase, question, response, n)
+
+#graph for angry
+hwise_angry_sum |>
+  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  labs(
+    title = "Angry about not having water, pre & post project", 
+    x = "answer",
+    y = "#"
+  ) +
+  geom_text(aes(label = n),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal()
+
+
+
+#pivot table - totals by question (no upazila)
+hwise_long_angry <- hwise |>
+  pivot_longer(
+    cols = worry,
+    names_to = "question",
+    values_to = "response"
+  ) |>
+  count(survey_phase, question, response, name = "n")
+
+
+
+```
+
+```{r}
+#| label: fig-ashamed
+#| fig-cap: "ashamed about water problems, pre and post"
+
+#table for ashamed
+hwise_ashamed<- hwise_long_upazila |>
+  dplyr::filter(question=='ashamed') |>  
+  dplyr::select(upazila, survey_phase, question, response, n)
+
+hwise_ashamed_sum<- hwise_long_sum |>
+  dplyr::filter(question=='ashamed') |>  
+  dplyr::select(survey_phase, question, response, n)
+
+#graph for ashamed
+hwise_ashamed_sum |>
+  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  labs(
+    title = "Ashamed about not having water, pre & post project", 
+    x = "answer",
+    y = "#"
+  ) +
+  geom_text(aes(label = n),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal()
+```
+
+```{r}
+#| label: fig-hwise
+#| fig-cap: People's experiences with water in past 4 weeks
+
+#hwise_long_sum |>
+ # ggplot(aes(fill=survey_phase,
+#    x = response, y = n)) +
+#  geom_col(position = position_dodge(width=0.9)) +
+ # geom_text(aes(label = n), 
+  #    position = position_dodge(width = 0.9),
+   #   vjust = -0.3,
+  #    colour = "black",
+  #    size = 3) +
+#  facet_wrap(vars(question), ncol=1) +
+#  scale_x_discrete(labels = scales::label_wrap(20)) +
+#  scale_y_continuous(expand = expansion(mult = c(0, 0.15)))+
+#  scale_fill_brewer(palette = "Set2", name = "Phase") +
+#  labs(
+#      title = "Experiences with water in past 4 weeks",
+#      x = "question",
+#      y = "# responses",
+#  ) +
+#  theme_minimal() +
+#  theme(panel.border = element_rect(colour = "black", fill = NA))
+
+
+
+
+
 
 ```
 
