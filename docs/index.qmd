@@ -265,7 +265,7 @@ hwise_long_sum <- hwise |>
 
 ```
 
-# Results
+# Results: background data
 
 @tbl-avg-by-upazila shows both the amount of time (minutes) as well as amount of water (liters) people in each upazila spent daily to collect water before and after the project.
 
@@ -463,6 +463,8 @@ wash_by_gender_plot_post |>
    #     panel.grid.major.y=element_line(linewidth=2))
 
 ```
+
+# Results: HWISE
 
 The HWISE survey asks about people's experiences with water in the prior four weeks - how often they:
 
@@ -675,7 +677,9 @@ hwise_food_up |>
 
 ```
 
-Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila never lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention. Note, however, the varying experiences pre-intervention: The rates of people who "sometimes" did not have enough water to drink range from 23% to 32% and 6% of Koyra residents "often" lacked sufficient water and 9% of Morrelganj residents "always" or "often" lacked sufficient water.
+Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila never lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention. \
+\
+Note, however, the varying experiences pre-intervention: The rates of people who "sometimes" did not have enough water to drink range from 23% to 32% and 6% of Koyra residents "often" lacked sufficient water and 8% of Morrelganj residents "always" or "often" lacked sufficient water.
 
 ```{r}
 #| label: fig-drink-upazila
@@ -816,7 +820,7 @@ hwise_bathe_up |>
 
 ```
 
-Another important question in HWISE is whether people had enough water to wash their hands, since hygiene training is an important component of WASH projects. The data shows that a fifth to a quarter of residents "always", "often" or "sometimes" lacked sufficient water pre-intervention (26% in Koyra, 20% in Morrelganj and 24% in Paikgacha), post-intervention the situation reversed, with 77% - 99% denoting they never have that problem.
+Another important question in HWISE is whether people had enough water to wash their hands, since hygiene training is an important component of WASH projects. The data shows that a fifth to a quarter of residents "always", "often" or "sometimes" lacked sufficient water for handwashing pre-intervention (26% in Koyra, 20% in Morrelganj and 24% in Paikgacha), post-intervention the situation reversed, with 77% - 99% denoting they never lack sufficient water.
 
 ```{r}
 #| label: fig-hands
@@ -879,8 +883,14 @@ The data shows the need for WASH projects in the three upazilas as well as resul
 
 - The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
 
-- The HWISE data on perceptions and experiences show a marked improvement in people's quality of life - staggering improvements, in many categories.
+The data also shows the huge success of the initiative in improving people's access to water for activities of daily living - eating, drinking, bathing, washing clothes, etc. People also had less stress about and fewer negative emotions around water.
+
+- The HWISE data on perceptions and experiences show a marked improvement in people's quality of life - staggering improvements, in many categories, such as sufficient water to wash hands (90% across the three upazilas), eat what they want (85%), have enough to drink (86%) and enough water to bathe (92%).
 
 - Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children.
 
 - However, given the responses post-intervention that show most people have sufficient water to wash their hands, the disparity between when they choose to wash, despite the availability of water, and when they should be washing highlights the need for further hygiene education rather than solely infrastructure improvements.
+
+- People's experiences of water also improved, with negative emotions decreasing. 64% of people across the three upazilas post-intervention "never" feeling anger about their water situation, compared with 7% pre-intervention, 89% not feeling ashamed (versus 34% pre-intervention) and 67% never worrying about water (versus 6% pre-intervention).
+
+The project was thus a success overall in terms of both access to water - fewer hours needed to collect water - availability of water for daily needs and less emotional stress on residents regarding water availability.
