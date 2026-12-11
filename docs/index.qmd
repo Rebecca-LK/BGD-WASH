@@ -895,6 +895,6 @@ The data also shows the huge success of the initiative in improving people's acc
 
 - The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj. \
   \
-  All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the World Health Organization, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing).
+  All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the WHO, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing) (@WHO2020).
 
 Despite water levels in all three upazilas remaining below what would be deemed needed for daily intake and basic hygiene activities, the project can be considered a success in terms of easier access to water (fewer hours needed to collect water), reported availability of water for daily needs and reported sharp decreases in emotional stress on residents regarding water availability.
