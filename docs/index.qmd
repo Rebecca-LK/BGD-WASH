@@ -869,7 +869,7 @@ hwise_hands |>
   theme_minimal()
 ```
 
-# Conclusions
+# Discussion
 
 The data shows the need for WASH projects in the three upazilas as well as results of the project.
 
