@@ -271,9 +271,9 @@ hwise_long_sum <- hwise |>
 
 Pre-intervention people in Paikgacha spent about 26% less time (42 minutes) than upazilas Koyra and Morrelganj, who both spent about 57 minutes. The average amount of time needed dropped dramatically from 52 minutes on average to 25 minutes on average - a 52% decrease.
 
-Interestingly, residents pre-intervention in Paikgacha also collected less water on average per day - almost half of what residents in Koyra collected on average (10.5 liters vs. 5.7 liters). The median amount of water that Paikgacha residents collect is approximately twice as much what residents in the other two upazilas collect daily, with a maximum value that is roughly five times Koyra's maximum value and over twice the maximum value of Morrelganj.\
+Interestingly, residents pre-intervention in Paikgacha also collected less water per capita on average per day - almost half of what residents in Koyra collected per capita on average (10.5 liters vs. 5.7 liters). The median amount of water that Paikgacha residents collected per capita is approximately twice as much what residents in the other two upazilas collected daily, with a maximum value that is roughly five times Koyra's maximum value and over twice the maximum value of Morrelganj.\
 \
-Post-intervention, the amount of water collected by residents in Paikgacha remained about the same while it decreased for residents of Koyra and increased for residents of Morrelganj. Discussions with project staff would be necessary to understand this variability.
+Post-intervention, the amount of water collected per capita by residents in Paikgacha remained about the same while it decreased for residents of Koyra and increased for residents of Morrelganj. Discussions with project staff would be necessary to understand this variability.
 
 ```{r}
 #| label: tbl-avg-by-upazila
@@ -299,7 +299,7 @@ cols_label(
   
 gt::tab_header(
   title = md("**Pre and post results by upazila**"),
-  subtitle = md("time to collect water and amount of water (liter) collected daily")
+  subtitle = md("time to collect water and liters per capita collected daily")
   )
   
 
@@ -677,7 +677,7 @@ hwise_food_up |>
 
 ```
 
-Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila never lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention. \
+Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila never lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention.\
 \
 Note, however, the varying experiences pre-intervention: The rates of people who "sometimes" did not have enough water to drink range from 23% to 32% and 6% of Koyra residents "often" lacked sufficient water and 8% of Morrelganj residents "always" or "often" lacked sufficient water.
 
@@ -893,4 +893,8 @@ The data also shows the huge success of the initiative in improving people's acc
 
 - People's experiences of water also improved, with negative emotions decreasing. 64% of people across the three upazilas post-intervention "never" feeling anger about their water situation, compared with 7% pre-intervention, 89% not feeling ashamed (versus 34% pre-intervention) and 67% never worrying about water (versus 6% pre-intervention).
 
-The project was thus a success overall in terms of both access to water - fewer hours needed to collect water - availability of water for daily needs and less emotional stress on residents regarding water availability.
+- The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj. \
+  \
+  All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the World Health Organization, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing).
+
+Despite water levels in all three upazilas remaining below what would be deemed needed for daily intake and basic hygiene activities, the project can be considered a success in terms of easier access to water (fewer hours needed to collect water), reported availability of water for daily needs and reported sharp decreases in emotional stress on residents regarding water availability.
