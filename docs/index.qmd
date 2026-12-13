@@ -79,7 +79,6 @@ raw <- raw %>% mutate( across(where(is.integer), ~ replace(.x, is.na(.x), 0L)), 
 # 
 
 ```{r}
-#|results: hide
 #Prepare background data
 
 processed <- raw |>
@@ -93,8 +92,14 @@ mutate(primary_source = case_when(
     primary_source == "Surface water (river, dam, lake, pond, stream, canal, irrigation channels)"      ~ "river_lake",
     TRUE ~ "other"))|>
   
+#age groups
+  mutate(age_category = cut(age, breaks = c(0, 20, 39, 59, Inf), labels = c("<=20", "20-39", "40-59", ">60"))
+  )|>
+  relocate(age_category, .after=age) |>
+  
+  
 #avg time to get water - all
-  mutate(avg_time_get_water= round(mean(total_time_to_get_water, na.rm = TRUE)),3) |>
+  mutate(avg_time_get_water= round(mean(total_time_to_get_water, na.rm = TRUE),3)) |>
     relocate(avg_time_get_water, .after=total_time_to_get_water) |>
 
 #total water per household, per capita
@@ -102,7 +107,7 @@ mutate(primary_source = case_when(
       relocate(total_water, .after=other_containers) |>
     mutate(water_per_cap=round(total_water/num_hh_members,2))|>
       relocate(water_per_cap, .after=total_water)
-
+  
 
 
 ##break out water issues by town
@@ -114,6 +119,26 @@ avg_by_upazila <- processed |>
     median_water_upazila = round(median(water_per_cap, na.rm=TRUE),1),
     min_water_upazila = min(water_per_cap, na.rm=TRUE),
     max_water_upazila = round(max(water_per_cap, na.rm=TRUE),1)
+  )
+
+##break out water time and liters by gender
+avg_by_gender <- processed |>
+  group_by(survey_phase, gender) |>
+  summarize(
+    count=n(),
+    avg_time = round(mean(total_time_to_get_water, na.rm = TRUE), 1),
+    avg_water = round(mean(water_per_cap, na.rm=TRUE),1),
+    median_water = round(median(water_per_cap, na.rm=TRUE),1)
+  )
+
+##break out water time and liters by gender and upazila
+avg_by_gender_up <- processed |>
+  group_by(survey_phase, upazila, gender) |>
+  summarize(
+    count=n(),
+    avg_time = round(mean(total_time_to_get_water, na.rm = TRUE), 1),
+    avg_water = round(mean(water_per_cap, na.rm=TRUE),1),
+    median_water = round(median(water_per_cap, na.rm=TRUE),1)
   )
 
 ##count water sources by upazila
@@ -186,7 +211,7 @@ wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "En
 
 
 ##create HWISE table
-  hwise<- select(processed, 3, 5, 116:127) 
+  hwise<- select(processed, 3, 5, 117:128) 
   
 #change column names
   hwise <- rename(
@@ -203,7 +228,7 @@ wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "En
           sleep='4weeks_sleep_thirsty_because_water', 
           none='4weeks_no_water_at_all', 
           ashamed='4weeks_feel_ashamed_because_water'
-              )
+          )
  
 #shorten values
   hwise <- hwise |>
@@ -267,6 +292,8 @@ hwise_long_sum <- hwise |>
 
 # Results: background data
 
+*Collecting water daily*
+
 @tbl-avg-by-upazila shows both the amount of time (minutes) as well as amount of water (liters) people in each upazila spent daily to collect water before and after the project.
 
 Pre-intervention people in Paikgacha spent about 26% less time (42 minutes) than upazilas Koyra and Morrelganj, who both spent about 57 minutes. The average amount of time needed dropped dramatically from 52 minutes on average to 25 minutes on average - a 52% decrease.
@@ -288,29 +315,32 @@ avg_by_upazila |>
     ),
     decimals=1
   ) |>
+  
+  
 cols_label(
   survey_phase = "survey",
-  avg_time_upazila = "avg time",
-  avg_water_upazila = "avg water",
-  median_water_upazila = "median water",
-  min_water_upazila = "minimum water",
-  max_water_upazila = "maximum water"
+  avg_time_upazila = "avg time (min)",
+  avg_water_upazila = "avg water (l)",
+  median_water_upazila = "median water (l)",
+  min_water_upazila = "minimum water (l)",
+  max_water_upazila = "maximum water (l)"
 ) |>
   
 gt::tab_header(
   title = md("**Pre and post results by upazila**"),
-  subtitle = md("time to collect water and liters per capita collected daily")
-  )
+  subtitle = md("time to collect water and amount per capita collected daily")
+  ) |>
   
-
+tab_options(column_labels.font.weight = "bold")
+  
 
 ```
 
-@fig-avg-time-by-upzila shows the large decreases in each upazila in the average amount of time needed to get water pre- and post-intervention. The decreases were higher in Paikgacha (59.4%) and Koyra (58.4%), although residents also saved substantial time in Morrelganj (41.4% decrease).
+@fig-avg-time-by-upazila shows the large decreases in each upazila in the average amount of time needed to get water pre- and post-intervention. The decreases were higher in Paikgacha (59.4%) and Koyra (58.4%), although residents also saved substantial time in Morrelganj (41.4% decrease).
 
 ```{r}
-#| label: fig-avg-time-by-upzila
-#| fig-cap: "average time to get water by upzila pre and post project"
+#| label: fig-avg-time-by-upazila
+#| fig-cap: "average time to get water by upazila pre and post project"
 
 avg_time_by_upazila_plot <- avg_by_upazila |>
   ungroup() |>
@@ -337,11 +367,99 @@ avg_time_by_upazila_plot |>
   theme_minimal()
 ```
 
-@fig-water-by-upzila shows the primary source of water for residents in the three upzilas. The main changes post-intervention were the increased use of pressure sand filters and the decrease of the use of open bodies of water, in particular in Morrelganj and Paikgacha, and bottled water in Paikgacha.\
+*Gender results*
+
+Data by gender (@tbl-avg-by-gender) shows that 67% of the baseline respondents were female across all three upazilas, with the number increasing to 84% for the endline survey. In both the baseline and endline surveys, men and women spent comparable amounts of time collecting water. However, while men collected 9.5 liters compared to 8.5 liters for women pre-intervention (12% more), post-intervention both genders collected the same average amount of water. The results for median liters collected per capita show the same pattern, with men collecting 7% more water per capita than women.
 
 ```{r}
-#| label: fig-water-by-upzila
-#| fig-cap: "water source by upzila pre and post project"
+#| label: tbl-avg-by-gender
+#| tbl-cap: "values by gender"
+#table by gender
+
+avg_by_gender |>
+  gt::gt() |>
+    fmt_number(columns = count, decimals = 0) |>
+      fmt_number(
+        columns = c(avg_time, avg_water, median_water),
+        decimals = 1
+      ) |>
+  
+  gt::cols_label(
+    survey_phase = "survey" ,
+    avg_time = "avg time (min)",
+    avg_water = "avg water (l)",
+    median_water = "median water (l)"
+  )|>
+ 
+   
+tab_header(
+  title = md("**Pre and post results by gender**"),
+  subtitle = md("time to collect water and amount per capita collected daily")
+) |>
+  
+  tab_options(column_labels.font.weight = "bold") |>
+
+  tab_style(
+    style = cell_text(weight = "bold", align = "center"),
+    locations = cells_column_labels(columns = survey_phase))
+  
+#tab_style(
+#    style = list(cell_text(weight = "bold", align = "center")),
+#    locations = cells_column_labels(columns = survey_phase)
+#  )
+```
+
+However the data shows more variability when broken down by upazila. In Koyra, the average time to collect water decreased by comparable amounts (approximately 58%) for both genders but in Morrelganj the time decreased 37% for women compared with 53% for men - who had longer times than women in the baseline and shorter times than women in the endline. In Paikgacha the opposite occurred - the time to collect water decreased 64% for women but only 38% for men.
+
+```{r}
+#| label: tbl-avg-by-gender_up
+#| tbl-cap: "values by gender and upazila"
+#table by gender
+
+#pivot table - columns by upazila and phase
+  avg_by_gender_up_wide <- avg_by_gender_up |>
+  tidyr::pivot_wider(
+    id_cols = c(upazila, survey_phase),
+    names_from = gender,
+    values_from = c(count, avg_time),
+    names_glue = "{gender}_{.value}"
+  ) |>
+  mutate(up_phase=paste(upazila, survey_phase, sep = " - ")) |>
+  relocate(up_phase, .before=upazila) |>
+  dplyr::arrange(up_phase) 
+  
+#display table
+avg_by_gender_up_wide |>
+  dplyr::ungroup() |>
+  dplyr::select(
+    up_phase, Female_count, Male_count,
+    Female_avg_time, Male_avg_time
+  ) |>
+  gt::gt() |>
+  
+  tab_header(
+    title = md("**Pre and post results by gender, upazila and phase**"),
+    subtitle = md("Respondents and avg time to collect water daily")
+  ) |>
+  gt::cols_label(
+    up_phase = "Upazila & Phase",
+    Female_count = "# women",	
+    Male_count = "# men",	
+    Female_avg_time = "time - women",
+    Male_avg_time = "time - men")
+
+
+
+
+```
+
+*Water source*
+
+@fig-water-by-upazila shows the primary source of water for residents in the three upazilas. The main changes post-intervention were the increased use of pressure sand filters and the decrease of the use of open bodies of water, in particular in Morrelganj and Paikgacha, and bottled water in Paikgacha.\
+
+```{r}
+#| label: fig-water-by-upazila
+#| fig-cap: "water source by upazila pre and post project"
 
 water_by_upazila_plot <- water_by_upazila |>
   mutate(primary_source = case_when(
@@ -382,6 +500,8 @@ water_by_upazila_plot |>
   theme(panel.border = element_rect(colour = "black", fill = NA))
 
 ```
+
+*Hygiene habits*
 
 As @fig-wash-by-gender-pre and @fig-wash-by-gender-post show, both men and women almost universally washed their hands after defecating before the intervention. Pre-intervention, the majority washed their hands before eating and after doing manual labor. However, only smaller percentages of either gender washed their hands before feeding a child or after cleaning a baby. The areas with large gender differences - before cooking and before praying - may be due to gender norms in the culture - women are likely the cooks in the household and in Islam, it is men who go to the mosque five times a day to pray.
 
@@ -879,7 +999,7 @@ The data shows the need for WASH projects in the three upazilas as well as resul
 
 - Hygiene knowledge was also limited to washing hands after defecating, working in the dirt before cooking and before eating. Rates of handwashing were low when people fed their children and after cleaning the baby.
 
-- Post-intervention, the time to collect water decreased significantly in all three upazilas, an average of 27.4 minutes.
+- Post-intervention, the time to collect water decreased significantly in all three upazilas, an average of 27.4 minutes, though results differ by gender and upazila.
 
 - The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
 
@@ -893,7 +1013,7 @@ The data also shows the huge success of the initiative in improving people's acc
 
 - People's experiences of water also improved, with negative emotions decreasing. 64% of people across the three upazilas post-intervention "never" feeling anger about their water situation, compared with 7% pre-intervention, 89% not feeling ashamed (versus 34% pre-intervention) and 67% never worrying about water (versus 6% pre-intervention).
 
-- The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj. \
+- The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj.\
   \
   All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the WHO, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing) (@WHO2020).
 
