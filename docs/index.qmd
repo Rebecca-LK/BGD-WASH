@@ -634,7 +634,7 @@ hwise_worry_sum |>
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
-    title = "Worried about water, pre & post project" ) +
+    title = "Worried about water, pre & post project (all upazilas)" ) +
   geom_text(aes(label = n),
             position = position_dodge(width = 0.9),
             vjust = -0.5,
@@ -680,7 +680,7 @@ hwise_angry_sum |>
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
-    title = "Angry about not having water, pre & post project", 
+    title = "Angry about not having water, pre & post project (all upazilas)", 
     x = "answer",
     y = "#"
   ) +
@@ -726,7 +726,7 @@ hwise_ashamed_sum |>
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
-    title = "Ashamed about not having water, pre & post project", 
+    title = "Ashamed about not having water, pre & post project (all upazilas)", 
     x = "answer",
     y = "#"
   ) +
@@ -848,7 +848,7 @@ hwise_drink_up |>
     expand = expansion(mult = c(0, 0.30))
   )+
   labs(
-    title = "Didn't have enough water to drink, by upazila, pre & post project") +
+    title = "Didn't have enough water to drink, by upazila, pre & post project (all upazilas)") +
   theme_minimal() +
   theme(
     strip.text = element_text(face = "bold"))
@@ -858,7 +858,7 @@ hwise_drink_up |>
 
 ```{r}
 #| label: fig-bathe-upazila
-#| fig-cap: "couldn't bathe because insufficient water, pre and post"
+#| fig-cap: "couldn't bathe because insufficient water, pre and post (all upazilas)"
 
 #table for bathe by upazila
 #table for food by upazila
