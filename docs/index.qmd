@@ -93,9 +93,9 @@ mutate(primary_source = case_when(
     TRUE ~ "other"))|>
   
 #age groups
-  mutate(age_category = cut(age, breaks = c(0, 20, 39, 59, Inf), labels = c("<=20", "20-39", "40-59", ">60"))
+  mutate(age_group = cut(age, breaks = c(0, 20, 39, 59, Inf), labels = c("<=20", "20-39", "40-59", ">60"))
   )|>
-  relocate(age_category, .after=age) |>
+  relocate(age_group, .after=age) |>
   
   
 #avg time to get water - all
@@ -211,7 +211,7 @@ wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "En
 
 
 ##create HWISE table
-  hwise<- select(processed, 3, 5, 117:128) 
+  hwise<- select(processed, 3, 5, 6, 8, 117:128) 
   
 #change column names
   hwise <- rename(
@@ -257,12 +257,12 @@ hwise_long_upazila <- hwise |>
       values_to = "response",
       values_transform = list(response = as.character)     
     ) |>
-    dplyr::count(upazila, survey_phase, question, response, name = "n") |>
+    dplyr::count(upazila, survey_phase, gender, age_group, question, response, name = "n") |>
    dplyr:: mutate(response = factor
                 (response,
                 levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
                 )) |>
-   dplyr::arrange(upazila, survey_phase, question, response)
+   dplyr::arrange(upazila, survey_phase, gender, age_group, question, response)
 
 
 
@@ -409,12 +409,12 @@ tab_header(
 #  )
 ```
 
-However the data shows more variability when broken down by upazila. In Koyra, the average time to collect water decreased by comparable amounts (approximately 58%) for both genders but in Morrelganj the time decreased 37% for women compared with 53% for men - who had longer times than women in the baseline and shorter times than women in the endline. In Paikgacha the opposite occurred - the time to collect water decreased 64% for women but only 38% for men.
+However the data (@tbl-num-time-by-gender-up shows more variability when broken down by upazila. In Koyra, the average time to collect water decreased by comparable amounts (approximately 58%) for both genders but in Morrelganj the time decreased 37% for women compared with 53% for men - who had longer times than women in the baseline and shorter times than women in the endline. In Paikgacha the opposite occurred - the time to collect water decreased 64% for women but only 38% for men.
 
 ```{r}
-#| label: tbl-avg-by-gender_up
-#| tbl-cap: "values by gender and upazila"
-#table by gender
+#| label: tbl-num-time-by-gender-up
+#| tbl-cap: "# and time collecting water by gender and upazila"
+#table count and time by gender by upazila
 
 #pivot table - columns by upazila and phase
   avg_by_gender_up_wide <- avg_by_gender_up |>
@@ -450,7 +450,39 @@ avg_by_gender_up_wide |>
 
 
 
+```
 
+The amount of water collected by gender also differs, both pre- and post-intervention, as shown in @tbl-liters-by-gender-up. In Koyra the amount of water men collected dropped while in the other two upazilas it increased. In Morrelganj the amount of water women collected post-intervention increased while it decreased in Koyra.
+
+However, the men's values need to be taken in the context of the decrease in the number of men completing the survey post-intervention, notably approximately 64% decreases for Morrelganj and Paikgacha - down to 20 and 7 men respectively.
+
+```{r}
+#| label: tbl-liters-by-gender-up
+#| tbl-cap: "water collected by gender and upazila"
+#graph liters by gender by upazila
+
+avg_by_gender_up |>
+  ggplot(aes(fill = survey_phase, x = gender, y = avg_water)) +
+  facet_wrap(vars(upazila),
+             axes = "all_x",
+             axis.labels = "all_x") +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Phase") +
+  ggtitle("") +
+  labs(
+    title = "Average water per capita collected daily by gender",
+    y = "liters",
+    legend = "Phase",
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.30))) +
+  geom_text(aes(label = avg_water),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3)     +
+  theme_minimal() +
+  theme(panel.border = element_rect(colour = "black", fill = NA))
 ```
 
 *Water source*
@@ -621,11 +653,21 @@ The HWISE survey asks about people's experiences with water in the prior four we
 #table for worry
 hwise_worry<- hwise_long_upazila |>
   dplyr::filter(question=='worry') |>  
-  dplyr::select(upazila, survey_phase, question, response, n)
+  dplyr::select(upazila, gender, age_group, survey_phase, question, response, n)
 
 hwise_worry_sum<- hwise_long_sum |>
   dplyr::filter(question=='worry') |>  
   dplyr::select(survey_phase, question, response, n)
+
+hwise_worry_sum_up<- hwise_long_upazila  |>
+  dplyr::filter(question=='worry') |>  
+  dplyr::select(survey_phase, upazila, gender, age_group, question, response, n)
+
+hwise_worry_sum_gender<- hwise_long_upazila  |>
+  dplyr::filter(question=='worry') |>  
+  dplyr::group_by(survey_phase, gender, question, response) |>
+  dplyr::summarise(n = sum(n, na.rm = TRUE), .groups = "drop")
+
 
 #graph for worry
 hwise_worry_sum |>
@@ -656,6 +698,44 @@ hwise_worry_sum |>
   
   
 
+```
+
+More striking is the fact that while men had a 367% increase in "never" worrying about water post-intervention, women had an astounding 1550% increase in that category (from 14 to 231 responses), as shown in @fig-worry_gender_change. Both genders had similar decreases in negative thoughts, such as the 100% decrease - to 0 - for people "always" worrying about water.
+
+```{r}
+#| label: fig-worry_gender_change
+#| fig-cap: "change in worry by gender pre and post"
+#worry change by gender
+
+
+hwise_worry_gender_delta <- hwise_worry_sum_gender |>
+    tidyr::pivot_wider(
+    id_cols = c(gender, response),
+    names_from = survey_phase,
+    values_from = n,
+    values_fill = 0L
+  ) |>
+  dplyr::mutate(change = round((((Endline-Baseline)/Baseline))*100,1)) |>
+  dplyr::select(gender, response, Baseline, Endline, change)
+
+
+#graph change in worry by gender
+hwise_worry_gender_delta |>
+  ggplot(aes(fill = gender, x = response, y = change)) +
+  geom_col(position = position_dodge()) +
+  scale_x_discrete(labels = scales::label_wrap(13)) +
+  scale_fill_brewer(palette = "Set2", name = "Gender") +
+  labs(
+    title = "Change in worries about water, pre & post project by gender" ) +
+  geom_text(aes(label = change),
+            position = position_dodge(width = 0.9),
+            vjust = -0.5,
+            colour = "black",
+            size = 3) +
+  theme_minimal() +
+  labs(
+   y = "% change"
+  )
 ```
 
 @fig-angry and @fig-ashamed show similar dramatic changes, from only 30 people (7%) never angry about having water to 260 (64%) and the percent of people always or often angry dropping from 27% to 1%. The percent of people who were ashamed of having water problems also dropped, from 73% who rarely or never were ashamed to 98% - almost every resident.
