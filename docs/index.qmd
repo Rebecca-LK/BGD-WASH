@@ -409,11 +409,11 @@ tab_header(
 #  )
 ```
 
-However the data (@tbl-num-time-by-gender-up shows more variability when broken down by upazila. In Koyra, the average time to collect water decreased by comparable amounts (approximately 58%) for both genders but in Morrelganj the time decreased 37% for women compared with 53% for men - who had longer times than women in the baseline and shorter times than women in the endline. In Paikgacha the opposite occurred - the time to collect water decreased 64% for women but only 38% for men.
+However the data (@tbl-num-time-by-gender-up) shows more variability when broken down by upazila. In Koyra, the average time to collect water decreased by comparable amounts (approximately 58%) for both genders but in Morrelganj the time decreased 37% for women compared with 53% for men - who had longer times than women in the baseline and shorter times than women in the endline. In Paikgacha the opposite occurred - the time to collect water decreased 64% for women but only 38% for men.
 
 ```{r}
 #| label: tbl-num-time-by-gender-up
-#| tbl-cap: "# and time collecting water by gender and upazila"
+#| tbl-cap: "number of respondents and time collecting water by gender and upazila"
 #table count and time by gender by upazila
 
 #pivot table - columns by upazila and phase
@@ -439,7 +439,7 @@ avg_by_gender_up_wide |>
   
   tab_header(
     title = md("**Pre and post results by gender, upazila and phase**"),
-    subtitle = md("Respondents and avg time to collect water daily")
+    subtitle = md("number of respondents and avg time to collect water daily")
   ) |>
   gt::cols_label(
     up_phase = "Upazila & Phase",
