@@ -14,13 +14,13 @@ execute:
 
 # Introduction
 
-What are the water, sanitation and hygiene (WASH) needs in rural Bangaldesh? How can WASH projects improve access to WASH services as well as increase knowledge of proper hygiene practices?\
+What are the water, sanitation and hygiene (WASH) needs in rural Bangladesh? How can WASH projects improve access to WASH services as well as increase knowledge of proper hygiene practices?\
 \
 This analysis looks at baseline and endline Household Water Insecurity Experiences (HWISE) Scale data from a WASH project in Bangladesh. HWISE measures household water insecurity in an equivalent way across disparate cultural and ecological settings and asks about access to water, water issues, handwashing practices and defecation (pooping) practices.
 
 # Data
 
-This data was obtained from Increasing Access to Improved WASH Services in Bangladesh (IWASH), a charity:water project in Bangladesh for which Helvetas, a Swiss development NGO, acted as technical and co-financing parter. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data.
+This data was obtained from Increasing Access to Improved WASH Services in Bangladesh (IWASH), a charity:water project in Bangladesh for which Helvetas, a Swiss development NGO, acted as technical and co-financing partner. Permission to use the data for this analysis was given by the Helvetas staff member who provided the data.
 
 # Background
 
@@ -249,21 +249,25 @@ wash_by_gender2_long_post <- wash_by_gender2_long %>% filter (survey_phase== "En
    
 response_order <- c("always", "often", "sometimes", "rarely", "never", "N/A")
 
+#unique(hwise_long_upazila$response)
+
 #pivot table - breakout by upazila
 hwise_long_upazila <- hwise |>
-    tidyr::pivot_longer(
-      cols = worry:ashamed,
-      names_to = "question",
-      values_to = "response",
-      values_transform = list(response = as.character)     
-    ) |>
-    dplyr::count(upazila, survey_phase, gender, age_group, question, response, name = "n") |>
-   dplyr:: mutate(response = factor
-                (response,
-                levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
-                )) |>
-   dplyr::arrange(upazila, survey_phase, gender, age_group, question, response)
-
+ # dplyr::ungroup() |> #?? don't understand this error - got 2 responses for each combination of upazila, survey_phase, gender, question and response
+  tidyr::pivot_longer(
+    cols = worry:ashamed,
+    names_to = "question",
+    values_to = "response",
+    values_transform = list(response = as.character)     
+  ) |>
+  dplyr::count(
+    upazila, survey_phase, gender, question, response, name = "n",
+    .drop=TRUE) |>
+  dplyr:: mutate(response = factor
+                 (response,
+                   levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
+                 )) |>
+  dplyr::arrange(upazila, survey_phase, gender, question, response)
 
 
 #pivot table - totals by question (no upazila)
@@ -275,11 +279,13 @@ hwise_long_sum <- hwise |>
     values_transform = list(response = as.character)  
   ) |>
   dplyr::count(survey_phase, question, response, name = "n") |>
+  dplyr:: mutate(percent = round(n/405,3)*100) |>
   dplyr:: mutate(response = factor
                    (response,
                      levels = c("always", "often", "sometimes", "rarely", "never", "N/A") 
                    )) |>
     dplyr::arrange(survey_phase, question, response)
+
 
 #save(hwise_long,file="hwise_long.xls")
 #install.packages("openxlsx")
@@ -294,7 +300,7 @@ hwise_long_sum <- hwise |>
 
 *Collecting water daily*
 
-@tbl-avg-by-upazila shows both the amount of time (minutes) as well as amount of water (liters) people in each upazila spent daily to collect water before and after the project.
+@tbl-avg-by-upazila shows both the amount of time (minutes) as well as amount of water (liters) people in each upazila spent daily to collect water before (baseline) and after (endline) the project.
 
 Pre-intervention people in Paikgacha spent about 26% less time (42 minutes) than upazilas Koyra and Morrelganj, who both spent about 57 minutes. The average amount of time needed dropped dramatically from 52 minutes on average to 25 minutes on average - a 52% decrease.
 
@@ -644,7 +650,7 @@ The HWISE survey asks about people's experiences with water in the prior four we
 
 - felt ashamed because of water problems.
 
-@fig-worry shows dramatic changes in worries about water. Pre-project, 36% of residents always or often worried about water, while post-project, only 1% did and 90% rarely or never worried.
+@fig-worry shows dramatic changes in worries about water. Pre-project, 35.5% of residents "always" or "often" worried about water, while post-project, only 1% did and 90.4% "rarely" or "never" worried.
 
 ```{r}
 #| label: fig-worry
@@ -653,15 +659,16 @@ The HWISE survey asks about people's experiences with water in the prior four we
 #table for worry
 hwise_worry<- hwise_long_upazila |>
   dplyr::filter(question=='worry') |>  
-  dplyr::select(upazila, gender, age_group, survey_phase, question, response, n)
+  dplyr::select(upazila, gender, survey_phase, question, response, n)
 
 hwise_worry_sum<- hwise_long_sum |>
   dplyr::filter(question=='worry') |>  
-  dplyr::select(survey_phase, question, response, n)
+  dplyr::select(survey_phase, question, response, percent) 
+
 
 hwise_worry_sum_up<- hwise_long_upazila  |>
   dplyr::filter(question=='worry') |>  
-  dplyr::select(survey_phase, upazila, gender, age_group, question, response, n)
+  dplyr::select(survey_phase, upazila, gender, question, response, n)
 
 hwise_worry_sum_gender<- hwise_long_upazila  |>
   dplyr::filter(question=='worry') |>  
@@ -671,13 +678,13 @@ hwise_worry_sum_gender<- hwise_long_upazila  |>
 
 #graph for worry
 hwise_worry_sum |>
-  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  ggplot(aes(fill = survey_phase, x = response, y = percent)) +
   geom_col(position = position_dodge()) +
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
     title = "Worried about water, pre & post project (all upazilas)" ) +
-  geom_text(aes(label = n),
+  geom_text(aes(label = percent),
             position = position_dodge(width = 0.9),
             vjust = -0.5,
             colour = "black",
@@ -738,7 +745,7 @@ hwise_worry_gender_delta |>
   )
 ```
 
-@fig-angry and @fig-ashamed show similar dramatic changes, from only 30 people (7%) never angry about having water to 260 (64%) and the percent of people always or often angry dropping from 27% to 1%. The percent of people who were ashamed of having water problems also dropped, from 73% who rarely or never were ashamed to 98% - almost every resident.
+@fig-angry and @fig-ashamed show similar dramatic changes, from only 30 people (7.4%) "never" angry about having water to 260 (64.2%) and the percent of people "always" or "often" angry dropping from 26.6% to less than 1%. The percent of people who were ashamed of having water problems also saw an improvement. Pre-intervention 64.1% were "rarely" or "never" ashamed but post-intervention that number increased to 97.5% - almost every resident.
 
 ```{r}
 #| label: fig-angry
@@ -751,20 +758,20 @@ hwise_angry<- hwise_long_upazila |>
 
 hwise_angry_sum<- hwise_long_sum |>
   dplyr::filter(question=='angry') |>  
-  dplyr::select(survey_phase, question, response, n)
+  dplyr::select(survey_phase, question, response, percent)
 
 #graph for angry
 hwise_angry_sum |>
-  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  ggplot(aes(fill = survey_phase, x = response, y = percent)) +
   geom_col(position = position_dodge()) +
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
     title = "Angry about not having water, pre & post project (all upazilas)", 
     x = "answer",
-    y = "#"
+    y = "percent"
   ) +
-  geom_text(aes(label = n),
+  geom_text(aes(label = percent),
             position = position_dodge(width = 0.9),
             vjust = -0.5,
             colour = "black",
@@ -793,24 +800,28 @@ hwise_long_angry <- hwise |>
 #table for ashamed
 hwise_ashamed<- hwise_long_upazila |>
   dplyr::filter(question=='ashamed') |>  
-  dplyr::select(upazila, survey_phase, question, response, n)
+  dplyr::select(upazila, survey_phase, question, n)
 
 hwise_ashamed_sum<- hwise_long_sum |>
   dplyr::filter(question=='ashamed') |>  
-  dplyr::select(survey_phase, question, response, n)
+  dplyr::select(survey_phase, question, response, n) |>
+  dplyr:: mutate(percent = round(n/405,3)*100)
+
+         
+  
 
 #graph for ashamed
 hwise_ashamed_sum |>
-  ggplot(aes(fill = survey_phase, x = response, y = n)) +
+  ggplot(aes(fill = survey_phase, x = response, y = percent)) +
   geom_col(position = position_dodge()) +
   scale_x_discrete(labels = scales::label_wrap(13)) +
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   labs(
     title = "Ashamed about not having water, pre & post project (all upazilas)", 
     x = "answer",
-    y = "#"
+    y = "percent"
   ) +
-  geom_text(aes(label = n),
+  geom_text(aes(label = percent),
             position = position_dodge(width = 0.9),
             vjust = -0.5,
             colour = "black",
@@ -818,7 +829,7 @@ hwise_ashamed_sum |>
   theme_minimal()
 ```
 
-Regarding the need to change food because of a lack of water (@fig-food-upazila), extremely large improvements were seen in all 3 upazilas. In Koyra the percent of people who never had to change food went from 32% to 83%, with the number in Morrelganj almost doubling to 88%. A staggering increase occurred in Paikgacha, where the number increasd from a mere 5% to 87%.
+Regarding the need to change food because of a lack of water (@fig-food-upazila), extremely large improvements were seen in all 3 upazilas. In Koyra the percent of people who "never" had to change food went from 32% to 83%, with the number in Morrelganj almost doubling to 88%. A staggering increase occurred in Paikgacha, where the number increased from a mere 5% to 87%.
 
 ```{r}
 #| label: fig-food-upazila
@@ -827,7 +838,10 @@ Regarding the need to change food because of a lack of water (@fig-food-upazila)
 #table for food by upazila
 hwise_food_up<- hwise_long_upazila |>
   dplyr::filter(question =="food") |> 
-  dplyr::mutate(
+  dplyr::ungroup() |>
+  dplyr::group_by(upazila, survey_phase, question, response) |>
+  dplyr::summarise(n = sum(n, na.rm = TRUE), .groups = "drop") |>
+    dplyr::mutate(
     denominator = dplyr::case_when(
     upazila=="Koyra" & survey_phase == "Baseline" ~ 221,
     upazila=="Koyra" & survey_phase == "Endline" ~ 226,
@@ -839,7 +853,7 @@ hwise_food_up<- hwise_long_upazila |>
     ),
      pct = round(n/denominator, digits = 2)
     ) |>
-  dplyr::select(upazila, survey_phase, question, response, n, pct)
+  dplyr::select(upazila, survey_phase, question, response, pct)
 
 
 hwise_food_up |>
@@ -863,7 +877,7 @@ hwise_food_up |>
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   scale_y_continuous(
     labels = scales::label_percent(accuracy = 1),
-    expand = expansion(mult = c(0, 0.30))
+    expand = expansion(mult = c(0, 0.40))
     )+
   labs(
     title = "Had to change food because of water problems, by upazila, pre & post project") +
@@ -877,9 +891,9 @@ hwise_food_up |>
 
 ```
 
-Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila never lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention.\
+Similar trends of improved quality of life are visible in @fig-drink-upazila and @fig-bathe-upazila. An average of 86% of residents in each upazila "never" lack enough water to drink post-intervention, with the biggest improvement seen in Paikgacha. Similarly, 89% - 97% of residents are able to bathe because sufficient water is present post-intervention.\
 \
-Note, however, the varying experiences pre-intervention: The rates of people who "sometimes" did not have enough water to drink range from 23% to 32% and 6% of Koyra residents "often" lacked sufficient water and 8% of Morrelganj residents "always" or "often" lacked sufficient water.
+Note, however, the varying experiences pre-intervention: The rates of people who "sometimes" did not have enough water to drink ranged from 23% to 32%. In addition, 6% of Koyra residents "often" lacked sufficient water and 8% of Morrelganj residents "always" or "often" lacked sufficient water but "always" and "often" were not chosen by Paikgacha residents in the pre-intervention survey - indicated by had better access to water pre-intervention.
 
 ```{r}
 #| label: fig-drink-upazila
@@ -888,6 +902,10 @@ Note, however, the varying experiences pre-intervention: The rates of people who
 #table for drink by upazila
 hwise_drink_up<- hwise_long_upazila |>
   dplyr::filter(question =="drink") |> 
+  dplyr::ungroup() |>
+  dplyr::group_by(upazila, survey_phase, question, response) |>
+  dplyr::summarise(n = sum(n, na.rm = TRUE), .groups = "drop") |>
+  
   dplyr::mutate(
     denominator = dplyr::case_when(
       upazila=="Koyra" & survey_phase == "Baseline" ~ 221,
@@ -925,7 +943,7 @@ hwise_drink_up |>
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   scale_y_continuous(
     labels = scales::label_percent(accuracy = 1),
-    expand = expansion(mult = c(0, 0.30))
+    expand = expansion(mult = c(0, 0.40))
   )+
   labs(
     title = "Didn't have enough water to drink, by upazila, pre & post project (all upazilas)") +
@@ -944,6 +962,9 @@ hwise_drink_up |>
 #table for food by upazila
 hwise_bathe_up<- hwise_long_upazila |>
   dplyr::filter(question =="bathe") |> 
+  dplyr::ungroup() |>
+  dplyr::group_by(upazila, survey_phase, question, response) |>
+  dplyr::summarise(n = sum(n, na.rm = TRUE), .groups = "drop") |>
   dplyr::mutate(
     denominator = dplyr::case_when(
       upazila=="Koyra" & survey_phase == "Baseline" ~ 221,
@@ -981,7 +1002,7 @@ hwise_bathe_up |>
   scale_fill_brewer(palette = "Set2", name = "Phase") +
   scale_y_continuous(
     labels = scales::label_percent(accuracy = 1),
-    expand = expansion(mult = c(0, 0.30))
+    expand = expansion(mult = c(0, 0.40))
   )+
   labs(
     title = "Couldn't bathe because insufficient water, by upazila, pre & post project") +
@@ -1020,7 +1041,7 @@ hwise_bathe_up |>
 
 ```
 
-Another important question in HWISE is whether people had enough water to wash their hands, since hygiene training is an important component of WASH projects. The data shows that a fifth to a quarter of residents "always", "often" or "sometimes" lacked sufficient water for handwashing pre-intervention (26% in Koyra, 20% in Morrelganj and 24% in Paikgacha), post-intervention the situation reversed, with 77% - 99% denoting they never lack sufficient water.
+Another important question in HWISE is whether people had enough water to wash their hands, since hygiene training is an important component of WASH projects. The data shows that a fifth to a quarter of residents "always", "often" or "sometimes" lacked sufficient water for handwashing pre-intervention (26% in Koyra, 20% in Morrelganj and 24% in Paikgacha). Post-intervention the situation reversed, with 77% - 99% denoting they "never" lack sufficient water.
 
 ```{r}
 #| label: fig-hands
@@ -1029,6 +1050,9 @@ Another important question in HWISE is whether people had enough water to wash t
 #table for hands
 hwise_hands<- hwise_long_upazila |>
   dplyr::filter(question=='hands') |> 
+  dplyr::ungroup() |>
+  dplyr::group_by(upazila, survey_phase, question, response) |>
+  dplyr::summarise(n = sum(n, na.rm = TRUE), .groups = "drop") |>
   dplyr::mutate(
     denominator = dplyr::case_when(
       upazila=="Koyra" & survey_phase == "Baseline" ~ 221,
@@ -1081,20 +1105,23 @@ The data shows the need for WASH projects in the three upazilas as well as resul
 
 - Post-intervention, the time to collect water decreased significantly in all three upazilas, an average of 27.4 minutes, though results differ by gender and upazila.
 
-- The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.75% respectively.
+- The percentage of people getting water from rivers, lakes and other bodies of water in Morrelganj and Paikgacha decreased post intervention, 45% and 60% respectively, as did the use of bottled water in Paikgacha, while use of pressure sand filters increased in both upazilas to 46.2% and 31.7% respectively.
 
-The data also shows the huge success of the initiative in improving people's access to water for activities of daily living - eating, drinking, bathing, washing clothes, etc. People also had less stress about and fewer negative emotions around water.
+\
+The data also shows the huge success of the initiative in improving people's access to water for activities of daily living - eating, drinking, bathing, etc. People also had less stress about and fewer negative emotions around water.
 
-- The HWISE data on perceptions and experiences show a marked improvement in people's quality of life - staggering improvements, in many categories, such as sufficient water to wash hands (90% across the three upazilas), eat what they want (85%), have enough to drink (86%) and enough water to bathe (92%).
+- The HWISE data on perceptions and experiences show a marked improvement in people's quality of life - staggering improvements, in many categories, such as sufficient water to wash hands (86% average across the three upazilas), eat what they want (86%), have enough to drink (86%) and enough water to bathe (93.7%).
 
-- Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and a 10% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children.
+- Handwashing had modest increases, such as a 20% increase (to 50%) for women before they pray and an 11% increase (to 100%) before eating. However, low handwashing rates persistent for many contexts, including after cleaning a baby and before feeding children.
 
 - However, given the responses post-intervention that show most people have sufficient water to wash their hands, the disparity between when they choose to wash, despite the availability of water, and when they should be washing highlights the need for further hygiene education rather than solely infrastructure improvements.
 
-- People's experiences of water also improved, with negative emotions decreasing. 64% of people across the three upazilas post-intervention "never" feeling anger about their water situation, compared with 7% pre-intervention, 89% not feeling ashamed (versus 34% pre-intervention) and 67% never worrying about water (versus 6% pre-intervention).
+- People's experiences of water also improved, with negative emotions decreasing. 64% of people across the three upazilas post-intervention "never" feel anger about their water situation, compared with 7% pre-intervention, 89% do not feel ashamed (versus 34% pre-intervention) and 67% "never" worry about water (versus 6% pre-intervention).
 
-- The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj.\
-  \
-  All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the WHO, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing) (@WHO2020).
+\
+The only unusual finding is that there was not a consistent change in the amount of water people collected daily. The average amount increased in one upazila, decreased in another and stayed the same in the third, while the median decreased from 10 liters to 7.5 liters in Koyra and increased 0.7 liters in Morrelganj.\
+\
+All three upazilas, both before and after intervention, collected approximately enough water to meet the minimum daily requirement of 5.3 liters per person per the WHO, but even post-intervention still did not collect the 20 L/person/day that is recommended for drinking, cooking, food hygiene, handwashing and face washing (but not bathing) (@WHO2020).
 
+\
 Despite water levels in all three upazilas remaining below what would be deemed needed for daily intake and basic hygiene activities, the project can be considered a success in terms of easier access to water (fewer hours needed to collect water), reported availability of water for daily needs and reported sharp decreases in emotional stress on residents regarding water availability.
